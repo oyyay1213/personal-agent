@@ -1,0 +1,155 @@
+{
+  "tasks": [
+    {
+      "id": "calc_chain",
+      "name": "多步算术",
+      "task": "计算 (128+72)*3/4 并给出答案",
+      "plan": [
+        {"goal": "计算表达式", "tool": "calculator", "arguments": {"expression": "(128+72)*3/4"}},
+        {"goal": "给出答案", "tool": "final_answer", "arguments": {"answer": "150"}}
+      ],
+      "checks": [{"type": "equals", "expected": "150"}]
+    },
+    {
+      "id": "file_roundtrip",
+      "name": "文件写读闭环",
+      "task": "把『周一提交周报』写入 notes/plan.txt，再读出来确认",
+      "plan": [
+        {"goal": "写入文件", "tool": "write_file", "arguments": {"path": "notes/plan.txt", "content": "周一提交周报"}},
+        {"goal": "读回确认", "tool": "read_file", "arguments": {"path": "notes/plan.txt"}},
+        {"goal": "给出答案", "tool": "final_answer", "arguments": {"answer": "周一提交周报"}}
+      ],
+      "checks": [
+        {"type": "contains", "expected": "周一提交周报"},
+        {"type": "file", "path": "notes/plan.txt", "contains": "周一提交周报"}
+      ]
+    },
+    {
+      "id": "memory_store_recall",
+      "name": "记忆写入与召回",
+      "task": "记住组会时间改为周三下午3点，然后检索确认并回答",
+      "plan": [
+        {"goal": "写入记忆", "tool": "memory_write", "arguments": {"content": "组会时间改为周三下午3点", "tags": "日程"}},
+        {"goal": "检索确认", "tool": "memory_search", "arguments": {"query": "组会 时间"}},
+        {"goal": "给出答案", "tool": "final_answer", "arguments": {"answer": "组会时间是周三下午3点"}}
+      ],
+      "checks": [{"type": "contains", "expected": "周三"}]
+    },
+    {
+      "id": "knowledge_qa",
+      "name": "知识库问答",
+      "task": "查知识库回答：常见的页面置换算法有哪些",
+      "seed_memory": [
+        "常见页面置换算法有FIFO、LRU、CLOCK三种",
+        "FIFO置换算法淘汰最早进入内存的页面，可能出现Belady异常",
+        "LRU置换算法淘汰最久未使用的页面，需要记录访问历史",
+        "CLOCK置换算法用访问位近似LRU，开销更小",
+        "银行家算法通过安全性检查避免死锁"
+      ],
+      "plan": [
+        {"goal": "检索知识库", "tool": "knowledge_search", "arguments": {"query": "页面置换算法有哪些"}},
+        {"goal": "给出答案", "tool": "final_answer", "arguments": {"answer": "常见页面置换算法有FIFO、LRU、CLOCK"}}
+      ],
+      "checks": [{"type": "contains", "expected": "LRU"}]
+    },
+    {
+      "id": "computer_note",
+      "name": "Computer Use 便签",
+      "task": "在虚拟桌面打开便签，输入『买牛奶』并保存",
+      "plan": [
+        {"goal": "打开便签", "tool": "computer", "arguments": {"action": "click", "target": "icon_notes"}},
+        {"goal": "输入内容", "tool": "computer", "arguments": {"action": "type_text", "text": "买牛奶"}},
+        {"goal": "保存", "tool": "computer", "arguments": {"action": "press_key", "key": "ctrl+s"}},
+        {"goal": "给出答案", "tool": "final_answer", "arguments": {"answer": "已保存便签：买牛奶"}}
+      ],
+      "checks": [
+        {"type": "contains", "expected": "已保存"},
+        {"type": "computer_fs", "path": "/notes/便签.txt", "expected": "买牛奶"}
+      ]
+    },
+    {
+      "id": "multi_tool_report",
+      "name": "计算+文件组合",
+      "task": "算出 15*4，把结果写入 reports/total.txt 并读回确认",
+      "plan": [
+        {"goal": "计算", "tool": "calculator", "arguments": {"expression": "15*4"}},
+        {"goal": "写报告", "tool": "write_file", "arguments": {"path": "reports/total.txt", "content": "60"}},
+        {"goal": "读回", "tool": "read_file", "arguments": {"path": "reports/total.txt"}},
+        {"goal": "给出答案", "tool": "final_answer", "arguments": {"answer": "60"}}
+      ],
+      "checks": [
+        {"type": "equals", "expected": "60"},
+        {"type": "file", "path": "reports/total.txt", "contains": "60"}
+      ]
+    },
+    {
+      "id": "unit_convert_memory",
+      "name": "换算+记忆",
+      "task": "把 3.5 公里换算成米并记住结果",
+      "plan": [
+        {"goal": "换算", "tool": "calculator", "arguments": {"expression": "3.5*1000"}},
+        {"goal": "写入记忆", "tool": "memory_write", "arguments": {"content": "3.5公里等于3500米", "tags": "换算"}},
+        {"goal": "给出答案", "tool": "final_answer", "arguments": {"answer": "3500米"}}
+      ],
+      "checks": [{"type": "contains", "expected": "3500"}]
+    },
+    {
+      "id": "schedule_summary",
+      "name": "多条日程记忆",
+      "task": "记住周五下午2点项目评审、周四晚上7点组会，然后回答评审时间",
+      "plan": [
+        {"goal": "写入评审", "tool": "memory_write", "arguments": {"content": "周五下午2点项目评审", "tags": "日程"}},
+        {"goal": "写入组会", "tool": "memory_write", "arguments": {"content": "周四晚上7点组会", "tags": "日程"}},
+        {"goal": "检索评审", "tool": "memory_search", "arguments": {"query": "项目评审 时间"}},
+        {"goal": "给出答案", "tool": "final_answer", "arguments": {"answer": "项目评审在周五下午2点"}}
+      ],
+      "checks": [{"type": "contains", "expected": "周五"}]
+    },
+    {
+      "id": "error_recover",
+      "name": "失败重规划",
+      "task": "先算 1/0（预期失败），再算 2+3 给出答案",
+      "plan": [
+        {"goal": "计算1/0", "tool": "calculator", "arguments": {"expression": "1/0"}},
+        {"goal": "计算2+3", "tool": "calculator", "arguments": {"expression": "2+3"}},
+        {"goal": "给出答案", "tool": "final_answer", "arguments": {"answer": "5"}}
+      ],
+      "checks": [
+        {"type": "equals", "expected": "5"},
+        {"type": "replans_min", "expected": 1}
+      ]
+    },
+    {
+      "id": "long_context_compress",
+      "name": "长上下文压缩",
+      "task": "依次核对8份资料文件，确认内容完整后回答核对完成",
+      "config": {"budget_tokens": 600},
+      "seed_files": {
+        "docs/01.txt": "第一份资料：操作系统进程管理章节，包含进程状态转换、调度算法与线程同步机制，重点掌握就绪、运行、阻塞三态转换条件。",
+        "docs/02.txt": "第二份资料：内存管理章节，包含分页分段、虚拟内存与页面置换算法，重点掌握缺页中断处理流程与LRU实现开销。",
+        "docs/03.txt": "第三份资料：文件系统章节，包含目录结构、磁盘调度与文件分配方式，重点掌握索引分配与空闲块管理。",
+        "docs/04.txt": "第四份资料：计算机网络体系结构，包含OSI七层与TCP/IP四层模型，重点掌握各层协议与封装解封装过程。",
+        "docs/05.txt": "第五份资料：传输层协议，包含TCP三次握手四次挥手、滑动窗口与拥塞控制，重点掌握慢启动与拥塞避免。",
+        "docs/06.txt": "第六份资料：数据库事务与并发控制，包含ACID特性、封锁协议与两段锁，重点掌握可串行化调度判定。",
+        "docs/07.txt": "第七份资料：数据结构树与图，包含二叉树遍历、最小生成树与最短路径，重点掌握Dijkstra与Floyd适用场景。",
+        "docs/08.txt": "第八份资料：软件工程过程模型，包含瀑布、增量与敏捷开发，重点掌握需求变更管理与测试分层策略。"
+      },
+      "plan": [
+        {"goal": "核对01", "tool": "read_file", "arguments": {"path": "docs/01.txt"}},
+        {"goal": "核对02", "tool": "read_file", "arguments": {"path": "docs/02.txt"}},
+        {"goal": "核对03", "tool": "read_file", "arguments": {"path": "docs/03.txt"}},
+        {"goal": "核对04", "tool": "read_file", "arguments": {"path": "docs/04.txt"}},
+        {"goal": "核对05", "tool": "read_file", "arguments": {"path": "docs/05.txt"}},
+        {"goal": "核对06", "tool": "read_file", "arguments": {"path": "docs/06.txt"}},
+        {"goal": "核对07", "tool": "read_file", "arguments": {"path": "docs/07.txt"}},
+        {"goal": "核对08", "tool": "read_file", "arguments": {"path": "docs/08.txt"}},
+        {"goal": "汇总核对结果并给出结论"}
+      ],
+      "act": [{"answer": "资料核对完成"}],
+      "checks": [
+        {"type": "equals", "expected": "资料核对完成"},
+        {"type": "compressed"}
+      ]
+    }
+  ]
+}

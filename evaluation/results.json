@@ -1,0 +1,515 @@
+{
+  "meta": {
+    "mode": "offline-deterministic",
+    "note": "离线评测使用确定性LLM替身，验证框架机制（编排/记忆/压缩/容错），不代表模型能力",
+    "python": "3.13.18",
+    "timestamp": "2026-12-03T02:55:29+00:00"
+  },
+  "tasks": {
+    "total": 10,
+    "success": 10,
+    "success_rate_pct": 100.0,
+    "tool_calls": 38,
+    "tool_ok": 35,
+    "tool_success_after_retry_pct": 92.1,
+    "details": [
+      {
+        "id": "calc_chain",
+        "name": "多步算术",
+        "success": true,
+        "answer": "150",
+        "checks": [
+          true
+        ],
+        "steps_executed": 2,
+        "replans": 0,
+        "tool_stats": {
+          "calls": 2,
+          "ok": 2,
+          "failed": 0,
+          "attempts": 2
+        },
+        "compression": null
+      },
+      {
+        "id": "file_roundtrip",
+        "name": "文件写读闭环",
+        "success": true,
+        "answer": "周一提交周报",
+        "checks": [
+          true,
+          true
+        ],
+        "steps_executed": 3,
+        "replans": 0,
+        "tool_stats": {
+          "calls": 3,
+          "ok": 3,
+          "failed": 0,
+          "attempts": 3
+        },
+        "compression": null
+      },
+      {
+        "id": "memory_store_recall",
+        "name": "记忆写入与召回",
+        "success": true,
+        "answer": "组会时间是周三下午3点",
+        "checks": [
+          true
+        ],
+        "steps_executed": 3,
+        "replans": 0,
+        "tool_stats": {
+          "calls": 3,
+          "ok": 3,
+          "failed": 0,
+          "attempts": 3
+        },
+        "compression": null
+      },
+      {
+        "id": "knowledge_qa",
+        "name": "知识库问答",
+        "success": true,
+        "answer": "常见页面置换算法有FIFO、LRU、CLOCK",
+        "checks": [
+          true
+        ],
+        "steps_executed": 2,
+        "replans": 0,
+        "tool_stats": {
+          "calls": 2,
+          "ok": 2,
+          "failed": 0,
+          "attempts": 2
+        },
+        "compression": null
+      },
+      {
+        "id": "computer_note",
+        "name": "Computer Use 便签",
+        "success": true,
+        "answer": "已保存便签：买牛奶",
+        "checks": [
+          true,
+          true
+        ],
+        "steps_executed": 4,
+        "replans": 0,
+        "tool_stats": {
+          "calls": 4,
+          "ok": 4,
+          "failed": 0,
+          "attempts": 4
+        },
+        "compression": null
+      },
+      {
+        "id": "multi_tool_report",
+        "name": "计算+文件组合",
+        "success": true,
+        "answer": "60",
+        "checks": [
+          true,
+          true
+        ],
+        "steps_executed": 4,
+        "replans": 0,
+        "tool_stats": {
+          "calls": 4,
+          "ok": 4,
+          "failed": 0,
+          "attempts": 4
+        },
+        "compression": null
+      },
+      {
+        "id": "unit_convert_memory",
+        "name": "换算+记忆",
+        "success": true,
+        "answer": "3500米",
+        "checks": [
+          true
+        ],
+        "steps_executed": 3,
+        "replans": 0,
+        "tool_stats": {
+          "calls": 3,
+          "ok": 3,
+          "failed": 0,
+          "attempts": 3
+        },
+        "compression": null
+      },
+      {
+        "id": "schedule_summary",
+        "name": "多条日程记忆",
+        "success": true,
+        "answer": "项目评审在周五下午2点",
+        "checks": [
+          true
+        ],
+        "steps_executed": 4,
+        "replans": 0,
+        "tool_stats": {
+          "calls": 4,
+          "ok": 4,
+          "failed": 0,
+          "attempts": 4
+        },
+        "compression": null
+      },
+      {
+        "id": "error_recover",
+        "name": "失败重规划",
+        "success": true,
+        "answer": "5",
+        "checks": [
+          true,
+          true
+        ],
+        "steps_executed": 5,
+        "replans": 3,
+        "tool_stats": {
+          "calls": 5,
+          "ok": 2,
+          "failed": 3,
+          "attempts": 5
+        },
+        "compression": null
+      },
+      {
+        "id": "long_context_compress",
+        "name": "长上下文压缩",
+        "success": true,
+        "answer": "资料核对完成",
+        "checks": [
+          true,
+          true
+        ],
+        "steps_executed": 8,
+        "replans": 0,
+        "tool_stats": {
+          "calls": 8,
+          "ok": 8,
+          "failed": 0,
+          "attempts": 8
+        },
+        "compression": {
+          "before_messages": 10,
+          "after_messages": 8,
+          "before_tokens": 717,
+          "after_tokens": 600,
+          "reduction_pct": 16.3,
+          "compressed": true
+        }
+      }
+    ]
+  },
+  "memory": {
+    "facts": 40,
+    "queries": 12,
+    "hits_at_3": 12,
+    "recall_at_3_pct": 100.0,
+    "details": [
+      {
+        "query": "操作系统课什么时候上",
+        "expected_fact": 1,
+        "top3": [
+          1,
+          9
+        ],
+        "hit": true
+      },
+      {
+        "query": "组会几点开",
+        "expected_fact": 4,
+        "top3": [
+          4
+        ],
+        "hit": true
+      },
+      {
+        "query": "开题报告什么时候交",
+        "expected_fact": 6,
+        "top3": [
+          6
+        ],
+        "hit": true
+      },
+      {
+        "query": "怎么避免死锁",
+        "expected_fact": 10,
+        "top3": [
+          10
+        ],
+        "hit": true
+      },
+      {
+        "query": "淘汰最久未使用页面的算法",
+        "expected_fact": 11,
+        "top3": [
+          11,
+          9,
+          10
+        ],
+        "hit": true
+      },
+      {
+        "query": "实验室服务器地址",
+        "expected_fact": 13,
+        "top3": [
+          13,
+          14,
+          32
+        ],
+        "hit": true
+      },
+      {
+        "query": "显存不足怎么办",
+        "expected_fact": 20,
+        "top3": [
+          20
+        ],
+        "hit": true
+      },
+      {
+        "query": "六级考了多少分",
+        "expected_fact": 24,
+        "top3": [
+          24
+        ],
+        "hit": true
+      },
+      {
+        "query": "体重目标是多少",
+        "expected_fact": 26,
+        "top3": [
+          26
+        ],
+        "hit": true
+      },
+      {
+        "query": "房租多少钱一个月",
+        "expected_fact": 30,
+        "top3": [
+          30
+        ],
+        "hit": true
+      },
+      {
+        "query": "图书馆几点闭馆",
+        "expected_fact": 38,
+        "top3": [
+          38
+        ],
+        "hit": true
+      },
+      {
+        "query": "书能续借几次",
+        "expected_fact": 39,
+        "top3": [
+          39
+        ],
+        "hit": true
+      }
+    ]
+  },
+  "compression": {
+    "budget_tokens": 1000,
+    "keep_recent": 6,
+    "before_messages": 121,
+    "after_messages": 8,
+    "before_tokens": 8648,
+    "after_tokens": 960,
+    "reduction_pct": 88.9,
+    "compressed": true,
+    "within_budget": true
+  },
+  "fault": {
+    "rate": 0.3,
+    "seed": 42,
+    "total": 9,
+    "success": 9,
+    "success_rate_pct": 100.0,
+    "tool_calls": 34,
+    "tool_ok": 33,
+    "tool_success_after_retry_pct": 97.1,
+    "details": [
+      {
+        "id": "calc_chain",
+        "name": "多步算术",
+        "success": true,
+        "answer": "150",
+        "checks": [
+          true
+        ],
+        "steps_executed": 3,
+        "replans": 1,
+        "tool_stats": {
+          "calls": 3,
+          "ok": 2,
+          "failed": 1,
+          "attempts": 5
+        },
+        "compression": null
+      },
+      {
+        "id": "file_roundtrip",
+        "name": "文件写读闭环",
+        "success": true,
+        "answer": "周一提交周报",
+        "checks": [
+          true,
+          true
+        ],
+        "steps_executed": 3,
+        "replans": 0,
+        "tool_stats": {
+          "calls": 3,
+          "ok": 3,
+          "failed": 0,
+          "attempts": 5
+        },
+        "compression": null
+      },
+      {
+        "id": "memory_store_recall",
+        "name": "记忆写入与召回",
+        "success": true,
+        "answer": "组会时间是周三下午3点",
+        "checks": [
+          true
+        ],
+        "steps_executed": 3,
+        "replans": 0,
+        "tool_stats": {
+          "calls": 3,
+          "ok": 3,
+          "failed": 0,
+          "attempts": 3
+        },
+        "compression": null
+      },
+      {
+        "id": "knowledge_qa",
+        "name": "知识库问答",
+        "success": true,
+        "answer": "常见页面置换算法有FIFO、LRU、CLOCK",
+        "checks": [
+          true
+        ],
+        "steps_executed": 2,
+        "replans": 0,
+        "tool_stats": {
+          "calls": 2,
+          "ok": 2,
+          "failed": 0,
+          "attempts": 4
+        },
+        "compression": null
+      },
+      {
+        "id": "computer_note",
+        "name": "Computer Use 便签",
+        "success": true,
+        "answer": "已保存便签：买牛奶",
+        "checks": [
+          true,
+          true
+        ],
+        "steps_executed": 4,
+        "replans": 0,
+        "tool_stats": {
+          "calls": 4,
+          "ok": 4,
+          "failed": 0,
+          "attempts": 4
+        },
+        "compression": null
+      },
+      {
+        "id": "multi_tool_report",
+        "name": "计算+文件组合",
+        "success": true,
+        "answer": "60",
+        "checks": [
+          true,
+          true
+        ],
+        "steps_executed": 4,
+        "replans": 0,
+        "tool_stats": {
+          "calls": 4,
+          "ok": 4,
+          "failed": 0,
+          "attempts": 4
+        },
+        "compression": null
+      },
+      {
+        "id": "unit_convert_memory",
+        "name": "换算+记忆",
+        "success": true,
+        "answer": "3500米",
+        "checks": [
+          true
+        ],
+        "steps_executed": 3,
+        "replans": 0,
+        "tool_stats": {
+          "calls": 3,
+          "ok": 3,
+          "failed": 0,
+          "attempts": 4
+        },
+        "compression": null
+      },
+      {
+        "id": "schedule_summary",
+        "name": "多条日程记忆",
+        "success": true,
+        "answer": "项目评审在周五下午2点",
+        "checks": [
+          true
+        ],
+        "steps_executed": 4,
+        "replans": 0,
+        "tool_stats": {
+          "calls": 4,
+          "ok": 4,
+          "failed": 0,
+          "attempts": 8
+        },
+        "compression": null
+      },
+      {
+        "id": "long_context_compress",
+        "name": "长上下文压缩",
+        "success": true,
+        "answer": "资料核对完成",
+        "checks": [
+          true,
+          true
+        ],
+        "steps_executed": 8,
+        "replans": 0,
+        "tool_stats": {
+          "calls": 8,
+          "ok": 8,
+          "failed": 0,
+          "attempts": 11
+        },
+        "compression": {
+          "before_messages": 10,
+          "after_messages": 8,
+          "before_tokens": 717,
+          "after_tokens": 600,
+          "reduction_pct": 16.3,
+          "compressed": true
+        }
+      }
+    ]
+  }
+}

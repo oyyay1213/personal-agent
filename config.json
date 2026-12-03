@@ -1,0 +1,17 @@
+{
+  "agent": {
+    "max_steps": 12,
+    "max_replans": 2,
+    "budget_tokens": 1200,
+    "keep_recent": 6,
+    "short_term_size": 20,
+    "auto_memory": true,
+    "planner_mode": "rule"
+  },
+  "llm": {
+    "base_url": "https://api.openai.com/v1",
+    "model": "gpt-4o-mini",
+    "timeout": 30,
+    "max_retries": 2
+  }
+}
